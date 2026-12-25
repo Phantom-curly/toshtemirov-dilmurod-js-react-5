@@ -25,7 +25,7 @@ export default function MovieCard({ movie }: { movie: Movie }) {
                         className={styles.poster}
                     />
                 ) : (
-                    <div className={styles.poster}>No poster</div>
+                    <div className={`${styles.poster} ${styles.noPoster}`}>No poster</div>
                 )}
                 <div className={styles.info}>
                     <h2 className={styles.title}>{movie.title}</h2>
@@ -42,9 +42,7 @@ export default function MovieCard({ movie }: { movie: Movie }) {
                             </Tag>
                         ))}
                     </div>
-                    <p className={styles.overview}>
-                        {truncateText(movie.overview, 180)}
-                    </p>{' '}
+                    <p className={styles.overview}>{truncateText(movie.overview, 160)}</p>
                 </div>
             </div>
         </Card>

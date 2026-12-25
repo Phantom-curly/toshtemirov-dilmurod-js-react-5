@@ -1,11 +1,26 @@
-import MovieList from '@/components/MovieList'
-import { searchMovies } from '@/services/movieService'
+import { Suspense } from 'react'
+import { Spin } from 'antd'
+import MovieResults from '@/components/MovieResults'
+import SearchInput from '@/components/SearchInput'
 
-export const dynamic = 'force-dynamic'
+type HomeProps = {
+    searchParams: Promise<{ query?: string; page?: string }>
+}
 
+export default async function Home({ searchParams }: HomeProps) {
+    const params = await searchParams
+    const query = params.query?.trim() || 'return'
+    
+    const page = Math.min(
+        Math.max(Math.floor(Number(params.page)) || 1, 1),
+        500,
+    )
 
-export default async function Home() {
-    const { results } = await searchMovies('return')
+    const spinner = (
+        <div style={{ display: 'flex', justifyContent: 'center', padding: 80 }}>
+            <Spin size="large" />
+        </div>
+    )
 
     return (
         <main
@@ -18,8 +33,10 @@ export default async function Home() {
                 minHeight: '100vh',
             }}
         >
-            {' '}
-            <MovieList movies={results} />
+            <SearchInput />
+            <Suspense key={`${query}-${page}`} fallback={spinner}>
+                <MovieResults query={query} page={page} />
+            </Suspense>
         </main>
     )
 }
