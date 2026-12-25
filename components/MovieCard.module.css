@@ -1,0 +1,38 @@
+.card.card {
+    overflow: hidden;
+    border-radius: 0;
+}
+.info {
+    padding: 12px 32px 12px 20px;
+    overflow: hidden;
+}
+.tags {
+    display: flex;
+    gap: 8px;
+}
+.tag.tag {
+    margin: 0;
+    color: #555;
+}
+.overview {
+    font-size: 12px;
+    line-height: 22px;
+}
+.content {
+    display: flex;
+    height: 280px;
+}
+.poster {
+    width: 183px;
+    flex-shrink: 0;
+    object-fit: cover;
+}
+.title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 400;
+}
+.date {
+    color: #827e7e;
+    font-size: 12px;
+}
