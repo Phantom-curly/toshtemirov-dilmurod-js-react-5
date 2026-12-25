@@ -5,6 +5,8 @@ export type Movie = {
     poster_path: string | null
     release_date: string
     vote_average: number
+    genre_ids: number[]
+    rating?: number
 }
 
 export type MoviesResponse = {
@@ -13,3 +15,6 @@ export type MoviesResponse = {
     total_pages: number
     total_results: number
 }
+
+export type Genre = { id: number; name: string }
+

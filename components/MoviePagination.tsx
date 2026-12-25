@@ -1,7 +1,7 @@
 'use client'
 
 import { Pagination } from 'antd'
-import { useRouter, useSearchParams } from 'next/navigation'
+import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 
 type MoviePaginationProps = {
     current: number
@@ -14,12 +14,13 @@ export default function MoviePagination({
 }: MoviePaginationProps) {
     const router = useRouter()
     const searchParams = useSearchParams()
+    const pathname = usePathname() 
 
     function handleChange(page: number) {
         if (!navigator.onLine) return
         const params = new URLSearchParams(searchParams.toString())
         params.set('page', String(page))
-        router.push(`/?${params}`)
+        router.push(`${pathname}?${params}`) 
     }
 
     return (

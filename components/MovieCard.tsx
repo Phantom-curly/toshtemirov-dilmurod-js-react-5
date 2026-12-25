@@ -4,10 +4,12 @@ import type { Movie } from '@/types/movie'
 import { formatDate } from '@/utils/formatDate'
 import { truncateText } from '@/utils/truncateText'
 import styles from './MovieCard.module.css'
-
-const PLACEHOLDER_GENRES = ['Action', 'Drama']
+import MovieGenres from './MovieGenres'
+import { ratingColor } from '@/utils/ratingColor'
+import MovieRate from './MovieRate'
 
 export default function MovieCard({ movie }: { movie: Movie }) {
+    const rating = movie.vote_average.toFixed(1)
     return (
         <Card
             variant="borderless"
@@ -25,24 +27,30 @@ export default function MovieCard({ movie }: { movie: Movie }) {
                         className={styles.poster}
                     />
                 ) : (
-                    <div className={`${styles.poster} ${styles.noPoster}`}>No poster</div>
+                    <div className={`${styles.poster} ${styles.noPoster}`}>
+                        No poster
+                    </div>
                 )}
                 <div className={styles.info}>
+                    <span
+                        className={styles.rating}
+                        style={{ borderColor: ratingColor(Number(rating)) }}
+                    >
+                        {rating}
+                    </span>
                     <h2 className={styles.title}>{movie.title}</h2>
                     <p className={styles.date}>
                         {formatDate(movie.release_date)}
                     </p>
-                    <div className={styles.tags}>
-                        {PLACEHOLDER_GENRES.map((genre) => (
-                            <Tag
-                                key={genre}
-                                variant="outlined" className={styles.tag}
-                            >
-                                {genre}
-                            </Tag>
-                        ))}
+
+                    <MovieGenres ids={movie.genre_ids} />
+
+                    <p className={styles.overview}>
+                        {truncateText(movie.overview, 120)}
+                    </p>
+                    <div className={styles.stars}>
+                        <MovieRate movieId={movie.id} />
                     </div>
-                    <p className={styles.overview}>{truncateText(movie.overview, 160)}</p>
                 </div>
             </div>
         </Card>

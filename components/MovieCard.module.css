@@ -2,10 +2,6 @@
     overflow: hidden;
     border-radius: 0;
 }
-.info {
-    padding: 16px 24px 16px 20px;
-    overflow: hidden;
-}
 
 .title {
     display: -webkit-box;
@@ -15,6 +11,7 @@
     margin: 0;
     font-size: 20px;
     font-weight: 400;
+    padding-right: 44px;
 }
 
 .date {
@@ -41,6 +38,7 @@
 .tags {
     display: flex;
     gap: 8px;
+    flex-wrap: wrap;
 }
 .tag.tag {
     margin: 0;
@@ -48,10 +46,46 @@
 }
 .content {
     display: flex;
-    height: 280px;
+    height: 300px;
 }
 .poster {
     width: 183px;
     flex-shrink: 0;
     object-fit: cover;
+    height: 100%;
+}
+
+.rating {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border: 2px solid;
+    border-radius: 50%;
+    font-size: 12px;
+}
+.info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    padding: 16px 24px 16px 20px;
+    overflow: hidden;
+}
+
+.stars {
+    margin-top: auto;
+}
+
+.stars.stars :global(.ant-rate) {
+    display: flex;
+    flex-wrap: nowrap;
+}
+
+.stars.stars :global(.ant-rate-star:not(:last-child)) {
+    margin-inline-end: 3px;
 }
